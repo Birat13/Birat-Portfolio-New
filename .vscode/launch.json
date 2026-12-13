@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend - Debug",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder:Backend (Express)}/server.js",
+      "restart": true,
+      "console": "integratedTerminal",
+      "env": {
+        "NODE_ENV": "development"
+      }
+    },
+    {
+      "name": "Debug Frontend",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "pathMapping": {
+        "/": "${workspaceFolder:Frontend (React)}/",
+        "/src": "${workspaceFolder:Frontend (React)}/src"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack",
+      "configurations": ["Backend - Debug", "Debug Frontend"]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+.marquee-strip {
+  overflow: hidden;
+  padding: 1.2rem 0;
+  background: rgba(168, 85, 247, 0.03);
+  border-top: 1px solid rgba(168, 85, 247, 0.08);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+[data-theme="light"] .marquee-strip {
+  background: rgba(124, 58, 237, 0.03);
+  border-color: rgba(124, 58, 237, 0.08);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: marqueeScroll 30s linear infinite;
+  width: max-content;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-tertiary);
+  opacity: 0.5;
+  letter-spacing: 0.5px;
+  transition: opacity 0.3s ease;
+  flex-shrink: 0;
+}
+
+.marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-strip:hover .marquee-item {
+  opacity: 0.8;
+}

@@ -1,0 +1,48 @@
+.glow-divider {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.glow-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.25), transparent);
+  position: relative;
+}
+
+.glow-line::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 100%;
+  height: 7px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.06), transparent);
+  filter: blur(3px);
+}
+
+.glow-text {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  opacity: 0.4;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .glow-line {
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.2), transparent);
+}
+
+[data-theme="light"] .glow-line::after {
+  background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.04), transparent);
+}
+
+[data-theme="light"] .glow-text {
+  color: #7c3aed;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "resume-code",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix portfolio-website run dev",
+    "build": "npm --prefix portfolio-website run build",
+    "preview": "npm --prefix portfolio-website run preview"
+  }
+}
